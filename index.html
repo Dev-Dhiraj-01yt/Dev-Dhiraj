@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neumorphic Dashboard UI</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:400,700&display=swap">
+  <style>
+    body {
+      background: #e7ebf1;
+      font-family: 'Nunito', sans-serif;
+      margin: 0;
+      
+    }
+    .dashboard-container {
+    
+      height: 100vh;
+      width: 100vw;
+      background: #ecf0f3;
+      border-radius: 28px;
+      margin: 0vh 0vw;
+      padding: 0 0 12px 0;
+      box-shadow: 7px 7px 18px #d1d9e6, -7px -7px 18px #ffffff;
+      overflow: auto;
+    }
+    .navbar {
+    min-width: 90%;
+    min-height: 5%;
+      background: linear-gradient(90deg, #6c8ffe, #6479ef);
+      padding: 20px 14px 12px 14px;
+      display: flex;
+      align-items: center;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      position: fixed;
+      gap: 6px;
+      overflow: hidden;
+      animation: ani 1s ease-in 0s 1 reverse;
+     
+    }
+    @keyframes ani { from{
+                        tranform: translateX( 2vw);
+    }
+                    to{
+                        transform: translateX(90vw)
+                    }
+    }
+    .navbar a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 4.5vw;
+      margin-right: 15px;
+      border-radius: 10px;
+      padding: 18px 24px;
+      transition: background 0.2s;
+      animation-name: anchor;
+      animation-duration: 1.5s;
+      animation-direction: reverse;
+      animation-delay: 0;
+    }
+    .navbar a:hover {
+      background: #668be7;
+      text-decoration: underline;
+      text-decoration-color: #eaffff;
+      
+    }
+    @keyframes anchor { from{transform: translaeY(0vh);}
+                       to{transform: translateY(5vh);}
+                       }
+    @keyframes animate {  from{
+                        transform: translateX(20vw);}
+                        to{ transform: translateX();}
+    }
+    .navbar .search {
+      margin-left: 5px;
+      color: #fff;
+      font-size: 4.5vh;
+      background: none;
+      border: none;
+      outline: 4thnone;
+      cursor: pointer;
+      border-radius: 10px;
+      animation-name: animate;
+      animation-duration: 2.5s;
+      animation-delay:0s;
+      animation-direction:;
+      animation-play-state: running;
+      position: relative;
+      
+    }
+    .middle-content {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+      justify-content: space-between;
+      padding: 14vh 5vw 4vh 5vw;
+      position: inline;
+      overflow: hidden;
+    }
+    .left-panel {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+    }
+    .top-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .gradient-square {
+      width: 100px;
+      height: 100px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fcae03 15%, #c657fa 70%, #469dfe 100%);
+      margin-bottom: 8px;
+      box-shadow:  5px 5px 14px #d4d7db, -4px -4px 8px #fff;
+      flex-shrink: 0;
+      animation-name: square;
+      animation-duration: 2s;
+      animation-direction: ;
+      animation-time-function: ease-in;
+    }
+    @keyframes square{ from{ transform: translateX(90vw);}
+                       to{ transform: translateX();}}
+    .welcome-box {
+      background: #fff;
+      padding: 20px 18px 18px 18px;
+      border-radius: 16px;
+      flex: 1;
+      box-shadow: 3px 3px 13px #edf2fa, -4px -4px 10px #e0e6ef;
+      animation-name: welcome;
+      animation-duration: 2s;
+      animation-delay: 0.2s;
+      animation-time-function: ease-in-out;
+      animation-direction: ;
+    }
+    @keyframes welcome { from{ transform: translateY(90vw);}    
+                        to{ transform: translateY(0vh);}
+                        }
+    .welcome-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #5b5b74;
+      margin-bottom: 6px;
+    }
+    .welcome-text {
+      text-align: justify;
+      color: #a2abb8;
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 0;
+      overflow: scroll;
+      justify-content: center;
+    }
+    .cards-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .card {
+      flex: 1;
+      background: #fff;
+      border-radius: 13px;
+      box-shadow: 2px 2px 8px #dee2ee, -2px -2px 8px #fff;
+      padding: 10px 8px 12px 12px;
+      
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .card-bar {
+      width: 60px; height: 16px;
+      border-radius: 7px;
+      margin-bottom: 7px;
+    }
+    .bar-purple { background: linear-gradient(90deg, #aa61f6, #e174f6 80%);}
+    .bar-blue { background: linear-gradient(90deg, #469dfe, #5ddcff 80%); }
+    .card-line {
+      width: 85%;
+      height: 6px;
+      margin: 2px 0;
+      background: #f2f3fa;
+      border-radius: 6px;
+    }
+    .right-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;<!--  -->
+      margin-left: 2px;
+      margin-top: 0px;
+    }
+    .icon-link-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #e4f5fd;
+      border-radius: 12px;
+      box-shadow: 2px 2px 8px #d8ebf7, -2px -2px 8px #fff;
+      padding: 9px 10px 9px 7px;
+      margin-bottom: 2px;
+    }
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-right: 0;
+      box-shadow: 2px 2px 8px #f4f5fa, -2px -2px 8px #e7ebf1;
+      flex-shrink: 0;
+    }
+    .icon-home { color: #ffae00; background: #ffefca;}
+    .icon-mail { color: #ef576d; background: #ffe4eb;
+    text-decoration: none;}
+    .icon-twitter { color: #51baff; background: #d8efff;}
+    .icon-user { color: #d972f4; background: #f7e2ff;}
+    .icon-label {
+      color: #5e7593;
+      font-size: 16px;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+    .footer-bar {
+      background: #e3dfff;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px 13px 22px;
+      margin-top: 16px;
+      box-shadow: 1px 1px 8px #d7d6ee, -2px -2px 8px #fff;
+    }
+    .footer-icons {
+      display: flex;
+      gap: 16px;
+    }
+    .footer-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #6c8ffe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      transition: background 0.2s;
+    }
+    .footer-icon.mail { background: #657adc;}
+    .footer-icon:hover { background: #859cff;}
+    .footer-email {
+      color: #323263;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.7px;
+    }
+    @media (max-width: 540px) {
+     .dashboard-container { max-width: 99vw; }
+     .middle-content { flex-direction: column; gap: 18px; }
+     .footer-bar { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="navbar">
+          
+          
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+      <button class="search">🔍</button>
+    
+    </div>
+    <div class="middle-content">
+      <div class="left-panel">
+        <div class="top-row">
+          <div class="gradient-square"></div>
+          <div class="welcome-box">
+            <div class="welcome-title">Welcome</div>
+            <div class="welcome-text">
+              <p>Lorem ipsum dolor sit amet, consectetur sit amet, consectetur vestibulum risus. </p>
+            </div>
+          </div>
+        </div>
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-bar bar-purple"></div>
+            <div class="card-line"></div>
+            <div class="card-line"></div>
+          </div>
+          <div class="card">
+            <div class="card-bar bar-blue"></div>
+            <div class="card-line"></div>
+            <div class="card-line"></div>
+          </div>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="icon-link-row">
+          <div class="icon-box icon-home">&#8962;</div>
+          <span class="icon-label">Link</span>
+        </div>
+        <div class="icon-link-row">
+         <a href="mailto:dhiraj1221gfdg@gmail.com"><div class="icon-box icon-mail">&#9993;</div></a>
+          <span class="icon-label">Link</span>
+        </div>
+        <div class="icon-link-row">
+          <div class="icon-box icon-twitter">&#128081;</div>
+          <span class="icon-label">Link</span>
+        </div>
+        <div class="icon-link-row">
+          <div class="icon-box icon-user">&#128100;</div>
+          <span class="icon-label">Link</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <div class="footer-icons">
+        <div class="footer-icon">&#128081;</div>
+        <div class="footer-icon mail">&#9993;</div>
+        <div class="footer-icon">&#9996;</div>
+      </div>
+      <span class="footer-email">email@example.com</span>
+    </div>
+  </div>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Mail icon in right panel
+    var mailIcon = document.getElementById('mailbox-icon');
+    if(mailIcon) {
+      mailIcon.addEventListener('click', function() {
+        window.location.href = 'mailto:dhiraj1221gfdg@gmail.com';
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

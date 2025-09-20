@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Video Sharing</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #232946; color: #eebbc3; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #121629; padding: 18px 36px 36px 36px; border-radius: 10px; }
+    h1 { text-align: center; color: #fffffe; }
+    form { margin-bottom: 20px; text-align: center; }
+    input[type="file"] { color: #232946; }
+    .videos { display: flex; flex-direction: column; gap: 25px; }
+    video { width: 100%; max-width: 550px; background: #232946; border-radius: 10px; }
+    .video-block { padding: 16px; background: #393e6d; border-radius: 10px; }
+    
+    #videoInput{
+        padding: 5px;
+        border: 2px solid lightcyan;
+        border-radius: 15px;
+        
+    }
+    .animated-gradient-btn {
+    margin-top: 10%;
+    position: relative;;
+    top: 5%;
+  padding: 14px 38px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(270deg, #7b2ff2, #b57bee, #f357a8, #7303c0, #5f2c82);
+  background-size: 400% 400%;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow:
+    0 4px 8px rgba(123, 47, 242, 0.3),
+    0 6px 20px rgba(115, 3, 192, 0.2);
+  transition: box-shadow 0.3s ease, transform 0.25s ease;
+  animation: btnGradientMove 6s ease infinite;
+  user-select: none;
+}
+
+.animated-gradient-btn:hover {
+  box-shadow:
+    0 6px 14px rgba(123, 47, 242, 0.5),
+    0 10px 25px rgba(115, 3, 192, 0.35);
+  transform: scale(1.06);
+}
+
+ .type{ display: flex;
+ justify-content: center;
+ 
+ 
+ overflow: hidden;
+ animation-name: type;
+ animation-duration: 4s;
+ animation-delay: 0s;
+ animation-fill-node: infinite;
+     
+     @keyframes type{
+         from{ width: 0%;}
+         to{
+             width: 100%;
+         }
+       
+     }
+   .type {
+  font-family: monospace;
+  font-size: 1.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #7b2ff2;
+  width: 100vw; 
+  animation: typing 3.5s steps(20) forwards,          
+          blinkCaret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100vw; }
+}
+
+@keyframes blinkCaret {
+  50% { border-color: transparent; }
+  100% { border-color: #7b2ff2; }
+}
+  
+ 
+ }
+
+  </style>
+</head>
+<body>
+  <div class="container"><div class="type">
+    <h1>Video Sharing Site</h1></div>
+    <form id="uploadForm">
+      <input type="file" id="videoInput" accept="video/*" required>
+      <button class="animated-gradient-btn" type="submit">Upload Video</button>
+    </form>
+    <div class="videos" id="videoList"></div>
+  </div>
+
+  <script>
+    const uploadForm = document.getElementById('uploadForm');
+    const videoInput = document.getElementById('videoInput');
+    const videoList = document.getElementById('videoList');
+
+    uploadForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const file = videoInput.files[0];
+      if (file && file.type.startsWith('video/')) {
+        const videoURL = URL.createObjectURL(file);
+
+        const videoBlk = document.createElement('div');
+        videoBlk.className = 'video-block';
+        const videoEl = document.createElement('video');
+        videoEl.src = videoURL;
+        videoEl.controls = true;
+        videoEl.title = file.name;
+
+        videoBlk.appendChild(videoEl);
+        videoList.prepend(videoBlk);
+
+        uploadForm.reset();
+      } else {
+        alert('Please select a valid video file.');
+      }
+    });
+  </script>
+</body>
+</html>
